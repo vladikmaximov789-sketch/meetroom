@@ -18,20 +18,20 @@ export default function App() {
   };
 
   return (
-    <div style={{ maxWidth: 700, margin: '30px auto', fontFamily: 'sans-serif' }}>
-      <nav style={{ display: 'flex', gap: 16, alignItems: 'center', marginBottom: 24, flexWrap: 'wrap' }}>
+    <div style={{ maxWidth: 700, margin: '0 auto', padding: '16px', fontFamily: 'sans-serif' }}>
+      <nav style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 24, flexWrap: 'wrap' }}>
         <Link to="/">Комнаты</Link>
         {token ? (
           <>
             {user?.role === 'admin' && <Link to="/admin">Админ</Link>}
-            <span style={{ marginLeft: 'auto', fontSize: 14 }}>
+            <span style={{ fontSize: 14 }}>
               {user?.name} {user?.role === 'admin' && '(админ)'}
             </span>
             <Link to="/my">Мои брони</Link>
             <button onClick={logout}>Выйти</button>
           </>
         ) : (
-          <span style={{ marginLeft: 'auto' }}>
+          <span>
             <Link to="/login">Вход</Link>{' '}·{' '}<Link to="/register">Регистрация</Link>
           </span>
         )}

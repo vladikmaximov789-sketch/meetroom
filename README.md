@@ -17,22 +17,22 @@
 
 ```
 meetroom/
-├── README.md          — этот файл
-├── SPEC.md            — техническое задание
-└── server/            — REST API
+├── README.md           этот файл
+├── SPEC.md             техническое задание
+└── server/            REST API
     ├── src/
-    │   ├── index.js        — точка входа, запуск Fastify
-    │   ├── config.js       — конфигурация (порт, JWT-секрет и т. д.)
-    │   ├── db.js           — подключение к PostgreSQL (пул соединений pg)
-    │   ├── routes/         — обработчики маршрутов API
-    │   │   ├── auth.js     — регистрация и вход (JWT)
-    │   │   ├── rooms.js    — CRUD переговорных
-    │   │   ├── bookings.js — создание, просмотр и отмена броней
-    │   │   └── users.js    — управление пользователями (админ)
-    │   ├── seed.js         — наполнение базы тестовыми данными
-    │   └── utils/helpers.js — вспомогательные функции
+    │   ├── index.js        точка входа, запуск Fastify
+    │   ├── config.js       конфигурация (порт, JWT-секрет и т. д.)
+    │   ├── db.js           подключение к PostgreSQL (пул соединений pg)
+    │   ├── routes/         обработчики маршрутов API
+    │   │   ├── auth.js      регистрация и вход (JWT)
+    │   │   ├── rooms.js     CRUD переговорных
+    │   │   ├── bookings.js  создание, просмотр и отмена броней
+    │   │   └── users.js     управление пользователями (админ)
+    │   ├── seed.js          наполнение базы тестовыми данными
+    │   └── utils/helpers.js  вспомогательные функции
     └── test/
-        └── api.test.js     — интеграционные тесты API
+        └── api.test.js      интеграционные тесты API
 ```
 
 ## Переменные окружения
@@ -72,11 +72,11 @@ npm test
 
 ## API — краткий обзор
 
-- `POST /api/auth/register` — регистрация пользователя
-- `POST /api/auth/login` — вход, возвращает JWT
-- `GET /api/rooms` — список переговорных
-- `POST /api/rooms` — создание комнаты (админ)
-- `GET /api/bookings` — брони текущего пользователя
-- `POST /api/bookings` — создание брони на свободный слот
-- `DELETE /api/bookings/:id` — отмена брони
+- `POST /api/auth/register`  регистрация пользователя
+- `POST /api/auth/login`  вход, возвращает JWT
+- `GET /api/rooms`  список переговорных
+- `POST /api/rooms` создание комнаты (админ)
+- `GET /api/bookings`  брони текущего пользователя
+- `POST /api/bookings` создание брони на свободный слот
+- `DELETE /api/bookings/:id`  отмена брони
 - `GET /api/users` — список пользователей (админ)

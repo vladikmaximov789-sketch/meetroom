@@ -3,6 +3,7 @@ import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Rooms from './pages/Rooms.jsx';
 import MyBookings from './pages/MyBookings.jsx';
+import Admin from './pages/Admin.jsx';
 
 export default function App() {
   const token = localStorage.getItem('token');
@@ -18,10 +19,11 @@ export default function App() {
 
   return (
     <div style={{ maxWidth: 700, margin: '30px auto', fontFamily: 'sans-serif' }}>
-      <nav style={{ display: 'flex', gap: 16, alignItems: 'center', marginBottom: 24 }}>
+      <nav style={{ display: 'flex', gap: 16, alignItems: 'center', marginBottom: 24, flexWrap: 'wrap' }}>
         <Link to="/">Комнаты</Link>
         {token ? (
           <>
+            {user?.role === 'admin' && <Link to="/admin">Админ</Link>}
             <span style={{ marginLeft: 'auto', fontSize: 14 }}>
               {user?.name} {user?.role === 'admin' && '(админ)'}
             </span>
@@ -42,6 +44,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/my" element={<MyBookings />} />
+        <Route path="/admin" element={<Admin />} />
       </Routes>
     </div>
   );

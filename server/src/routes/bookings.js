@@ -61,6 +61,25 @@ export default async function bookingRoutes(app) {
     return { data: rows };
   });
 
+  app.get('/mine', { preHandler: [app.authenticate] }, async (req) => {
+    const { rows } = await query(
+      `SELECT b.id, b.room_id, b.start_at, b.end_at, r.name AS room_name
+       FROM bookings b JOIN rooms r ON r.id = b.room_id
+       WHERE b.user_id = $1 AND b.status = 'active'
+       ORDER BY b.start_at DESC`,
+      [req.user.id],
+    );
+    return {
+      data: rows.map((b) => ({
+        id: b.id,
+        roomId: b.room_id,
+        room: { name: b.room_name },
+        startAt: b.start_at,
+        endAt: b.end_at,
+      })),
+    };
+  });
+
   app.get('/', { preHandler: [app.authenticate] }, async (req) => {
     const { page, perPage, skip } = parsePagination(req.query);
     const conds = [];

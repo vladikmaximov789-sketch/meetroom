@@ -2,6 +2,7 @@ import { Routes, Route, Link, useNavigate } from 'react-router-dom';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Rooms from './pages/Rooms.jsx';
+import MyBookings from './pages/MyBookings.jsx';
 
 export default function App() {
   const token = localStorage.getItem('token');
@@ -24,6 +25,7 @@ export default function App() {
             <span style={{ marginLeft: 'auto', fontSize: 14 }}>
               {user?.name} {user?.role === 'admin' && '(админ)'}
             </span>
+            <Link to="/my">Мои брони</Link>
             <button onClick={logout}>Выйти</button>
           </>
         ) : (
@@ -39,6 +41,7 @@ export default function App() {
         <Route path="/" element={<Rooms />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/my" element={<MyBookings />} />
       </Routes>
     </div>
   );
